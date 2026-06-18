@@ -132,7 +132,8 @@ export default function Home() {
                 <input
                   type="search"
                   placeholder="Search products..."
-                  className="w-full pl-10 pr-4 py-2 sm:py-2.5 text-sm sm:text-base border border-neutral-300 dark:border-neutral-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-neutral-800"
+                  aria-label="Search products"
+                  className="w-full pl-10 pr-4 py-2 sm:py-2.5 text-sm sm:text-base border border-neutral-300 dark:border-neutral-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-neutral-800 text-neutral-800 dark:text-neutral-100"
                 />
               </div>
             </div>
@@ -183,13 +184,13 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/products">
-                <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 font-semibold text-lg px-8 py-6">
+                <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 font-semibold text-lg px-8 py-4">
                   Shop Now
                   <ChevronRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
               <Link href="/categories">
-                <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white/10 font-semibold text-lg px-8 py-6">
+                <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white/10 font-semibold text-lg px-8 py-4">
                   Browse Categories
                 </Button>
               </Link>
@@ -212,13 +213,13 @@ export default function Home() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {categories.map((category) => (
               <Link key={category.name} href="/categories">
-                <Card className="group hover:shadow-lg transition-all duration-300 border border-neutral-200 dark:border-neutral-700 overflow-hidden">
+                <Card className="group hover:shadow-lg transition-all duration-300 border border-neutral-200 dark:border-neutral-700 overflow-hidden card-elev">
                   <CardContent className="p-6">
                     <div className="h-40 bg-neutral-100 dark:bg-neutral-800 rounded-lg mb-4 overflow-hidden">
                       <img 
                         src={category.image} 
                         alt={category.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        className="responsive-img group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <h3 className="font-bold text-lg mb-2 text-neutral-900 dark:text-white">
@@ -269,7 +270,7 @@ export default function Home() {
                         <img 
                           src={product.image} 
                           alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                          className="responsive-img group-hover:scale-110 transition-transform duration-300"
                         />
                       </div>
                       {product.badge && (
@@ -280,6 +281,7 @@ export default function Home() {
                       <button 
                         onClick={(e) => { e.preventDefault(); }}
                         className="absolute top-3 right-3 p-2 bg-white dark:bg-neutral-800 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:scale-110"
+                        aria-label="Add to wishlist"
                       >
                         <Heart className="w-5 h-5 text-neutral-600" />
                       </button>
@@ -433,7 +435,9 @@ export default function Home() {
             Get exclusive deals and new arrivals delivered to your inbox
           </p>
           <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <label htmlFor="newsletter-email" className="sr-only">Email address</label>
             <input
+              id="newsletter-email"
               type="email"
               placeholder="Enter your email"
               className="flex-1 px-6 py-4 rounded-lg text-neutral-900 focus:outline-none focus:ring-2 focus:ring-white"

@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
@@ -26,30 +26,30 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
-    
-    const variants = {
-      primary: 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500',
-      secondary: 'bg-secondary-600 text-white hover:bg-secondary-700 focus:ring-secondary-500',
-      outline: 'border-2 border-primary-600 text-primary-600 hover:bg-primary-50 focus:ring-primary-500',
-      ghost: 'text-primary-600 hover:bg-primary-50 focus:ring-primary-500',
-      danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
+    const base = 'btn';
+
+    const sizes: Record<string, string> = {
+      sm: 'px-3 py-1.5 text-sm rounded-[6px]',
+      md: 'px-4 py-2 text-base rounded-[10px]',
+      lg: 'px-6 py-3 text-lg rounded-[14px]',
     };
-    
-    const sizes = {
-      sm: 'px-3 py-1.5 text-sm',
-      md: 'px-4 py-2 text-base',
-      lg: 'px-6 py-3 text-lg',
+
+    const variants: Record<string, string> = {
+      primary: 'btn-primary shadow-sm',
+      outline: 'btn-outline',
+      ghost: 'btn-ghost',
+      danger: 'bg-red-600 text-white hover:bg-red-700',
     };
-    
+
     return (
       <button
         ref={ref}
         className={cn(
-          baseStyles,
-          variants[variant],
+          base,
           sizes[size],
-          fullWidth && 'w-full',
+          variants[variant],
+          fullWidth ? 'w-full' : undefined,
+          disabled || isLoading ? 'opacity-60 cursor-not-allowed' : 'hover:shadow-md',
           className
         )}
         disabled={disabled || isLoading}
@@ -61,9 +61,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
         )}
-        {!isLoading && leftIcon && <span className="mr-2">{leftIcon}</span>}
-        {children}
-        {!isLoading && rightIcon && <span className="ml-2">{rightIcon}</span>}
+        {!isLoading && leftIcon && <span className="flex items-center">{leftIcon}</span>}
+        <span className="leading-none">{children}</span>
+        {!isLoading && rightIcon && <span className="flex items-center">{rightIcon}</span>}
       </button>
     );
   }
